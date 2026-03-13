@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Rukhi 💖 — From Inzi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #ff6b8a;
+    --deep-rose: #c94070;
+    --blush: #ffb3c6;
+    --cream: #fff5f7;
+    --gold: #f7c59f;
+    --lavender: #d4a5d5;
+    --teal: #7ec8c8;
+    --dark: #1a0a10;
+    --mid: #4a1530;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    transition: transform 0.1s;
+    box-shadow: 0 0 15px var(--rose), 0 0 30px var(--blush);
+  }
+  .cursor-trail {
+    width: 30px; height: 30px;
+    border: 1px solid var(--blush);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 99998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Floating hearts background */
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    color: var(--rose);
+    font-size: 14px;
+    filter: blur(0.5px);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.5); opacity: 0; }
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(26,10,16,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--rose);
+    text-shadow: 0 0 20px var(--rose);
+    letter-spacing: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-btn {
+    background: none;
+    border: 1px solid rgba(255,107,138,0.3);
+    color: var(--blush);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: none;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: white;
+    box-shadow: 0 0 20px rgba(255,107,138,0.5);
+  }
+
+  /* Pages */
+  .page {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: none;
+    padding: 100px 0 60px;
+  }
+  .page.active { display: block; }
+
+  /* Cover Page */
+  #page-cover {
+    background: radial-gradient(ellipse at center, #2d0a1e 0%, #0d0208 70%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+  }
+  #page-cover.active { display: flex; }
+
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+  }
+  .cover-subtitle {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    animation: fadeDown 1s ease both;
+  }
+  .cover-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(5rem, 15vw, 10rem);
+    color: transparent;
+    background: linear-gradient(135deg, var(--rose), var(--lavender), var(--gold), var(--blush));
+    -webkit-background-clip: text;
+    background-clip: text;
+    line-height: 1;
+    animation: fadeDown 1.2s ease both;
+    text-shadow: none;
+    filter: drop-shadow(0 0 40px rgba(255,107,138,0.4));
+  }
+  .cover-heart-ring {
+    font-size: 3rem;
+    animation: pulse 2s ease-in-out infinite, fadeDown 1.4s ease both;
+    margin: 20px 0;
+    display: block;
+  }
+  .cover-from {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--blush);
+    letter-spacing: 3px;
+    animation: fadeDown 1.6s ease both;
+    margin-bottom: 40px;
+  }
+  .enter-btn {
+    background: linear-gradient(135deg, var(--deep-rose), var(--rose));
+    border: none;
+    color: white;
+    padding: 16px 50px;
+    border-radius: 50px;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: none;
+    animation: fadeDown 1.8s ease both, glowPulse 3s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(255,107,138,0.4);
+    transition: transform 0.3s;
+  }
+  .enter-btn:hover { transform: scale(1.05); }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+  @keyframes glowPulse { 0%,100% { box-shadow: 0 0 30px rgba(255,107,138,0.4); } 50% { box-shadow: 0 0 60px rgba(255,107,138,0.8), 0 0 100px rgba(255,107,138,0.3); } }
+
+  /* Decorative ring around name */
+  .ring-deco {
+    position: absolute;
+    border: 1px solid rgba(255,107,138,0.2);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spinSlow linear infinite;
+  }
+  .ring-deco:nth-child(1) { width: 300px; height: 300px; animation-duration: 20s; border-style: dashed; }
+  .ring-deco:nth-child(2) { width: 420px; height: 420px; animation-duration: 30s; animation-direction: reverse; }
+  .ring-deco:nth-child(3) { width: 550px; height: 550px; animation-duration: 40s; border-style: dotted; }
+  @keyframes spinSlow { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* Section headers */
+  .section-header {
+    text-align: center;
+    padding: 60px 20px 50px;
+    position: relative;
+  }
+  .section-emoji {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .section-tag {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: white;
+    line-height: 1.1;
+  }
+  .section-title span {
+    color: transparent;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .title-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 20px auto;
+  }
+  .section-intro {
+    font-style: italic;
+    color: var(--blush);
+    font-size: 1.15rem;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* Lines grid */
+  .lines-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .line-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,107,138,0.12);
+    border-radius: 16px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    animation: cardIn 0.5s ease both;
+  }
+  .line-card:hover {
+    background: rgba(255,107,138,0.08);
+    border-color: rgba(255,107,138,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(255,107,138,0.15);
+  }
+  .line-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--rose), var(--lavender));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .line-card:hover::before { opacity: 1; }
+  .line-number {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--rose);
+    opacity: 0.6;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .line-text {
+    color: rgba(255,245,247,0.88);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .line-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(255,107,138,0.1), rgba(212,165,213,0.08));
+    border-color: rgba(255,107,138,0.3);
+  }
+  .line-card.featured .line-text {
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+  @media(max-width: 700px) { .line-card.featured { grid-column: span 1; } }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Page background variations */
+  #page-eyes { background: radial-gradient(ellipse at 30% 30%, #1a0520 0%, #0a0010 60%); }
+  #page-smile { background: radial-gradient(ellipse at 70% 40%, #1a0808 0%, #080008 60%); }
+  #page-voice { background: radial-gradient(ellipse at 50% 60%, #001a1a 0%, #000a10 60%); }
+  #page-style { background: radial-gradient(ellipse at 20% 70%, #101020 0%, #05050f 60%); }
+  #page-laugh { background: radial-gradient(ellipse at 80% 20%, #1a1000 0%, #0a0500 60%); }
+  #page-soul { background: radial-gradient(ellipse at 40% 50%, #0a1520 0%, #000510 60%); }
+  #page-heart { background: radial-gradient(ellipse at 60% 60%, #1a0010 0%, #080005 60%); }
+
+  /* Decorative elements */
+  .page-deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.06;
+    z-index: 0;
+    font-size: 20vw;
+    color: var(--rose);
+    font-family: 'Dancing Script', cursive;
+    white-space: nowrap;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+  }
+
+  /* Star sparkles */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: sparkleAnim 0.6s ease forwards;
+    font-size: 16px;
+    z-index: 9999;
+  }
+  @keyframes sparkleAnim {
+    0% { opacity: 1; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.5) rotate(180deg); }
+    100% { opacity: 0; transform: scale(0) rotate(360deg) translateY(-30px); }
+  }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    padding: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    color: rgba(255,107,138,0.5);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--deep-rose); border-radius: 3px; }
+
+  /* Responsive */
+  nav { padding: 12px 16px; }
+  @media(max-width: 600px) {
+    .nav-btn { padding: 4px 10px; font-size: 0.62rem; }
+    .lines-container { grid-template-columns: 1fr; padding: 0 16px 60px; }
+  }
+
+  /* Shimmer overlay on cards */
+  .line-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -75%;
+    width: 50%; height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.04), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+  }
+  .line-card:hover::after { left: 125%; }
+
+  /* Page transition */
+  .page { animation: pageIn 0.6s ease both; }
+  @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Petal rain */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    font-size: 18px;
+    animation: petalFall linear infinite;
+    opacity: 0;
+  }
+  @keyframes petalFall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">Rukhi 💖</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('cover')">Home</button>
+    <button class="nav-btn" onclick="showPage('eyes')">✨ Eyes</button>
+    <button class="nav-btn" onclick="showPage('smile')">💋 Smile</button>
+    <button class="nav-btn" onclick="showPage('voice')">🎵 Voice</button>
+    <button class="nav-btn" onclick="showPage('style')">💫 Style</button>
+    <button class="nav-btn" onclick="showPage('laugh')">😄 Laugh</button>
+    <button class="nav-btn" onclick="showPage('soul')">🌙 Soul</button>
+    <button class="nav-btn" onclick="showPage('heart')">💗 Heart</button>
+  </div>
+</nav>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div id="page-cover" class="page active">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;">
+    <div class="ring-deco"></div>
+    <div class="ring-deco"></div>
+    <div class="ring-deco"></div>
+  </div>
+  <div class="cover-inner" style="position:relative;z-index:2;">
+    <div class="cover-subtitle">✦ A Love Letter ✦ Written by Inzi ✦</div>
+    <div class="cover-name">Rukhi</div>
+    <span class="cover-heart-ring">🌹</span>
+    <div class="cover-from">Every word is yours, every line is true</div>
+    <button class="enter-btn" onclick="showPage('eyes')">Begin the Journey ♡</button>
+  </div>
+</div>
+
+<!-- ==================== EYES PAGE ==================== -->
+<div id="page-eyes" class="page">
+  <div class="page-deco">eyes</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">👁️</span>
+    <div class="section-tag">Chapter One</div>
+    <h2 class="section-title">Her <span>Eyes</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Rukhi, your eyes hold entire galaxies — and I could spend lifetimes just getting lost in them.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="eyes-lines"></div>
+  <div class="page-footer">— Inzi sees only you 👁️‍🔥 —</div>
+</div>
+
+<!-- ==================== SMILE PAGE ==================== -->
+<div id="page-smile" class="page">
+  <div class="page-deco">smile</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">💋</span>
+    <div class="section-tag">Chapter Two</div>
+    <h2 class="section-title">Her <span>Smile & Lips</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Your smile, Rukhi — it rewrites the laws of physics. It bends time, stops hearts, and starts wars within mine.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="smile-lines"></div>
+  <div class="page-footer">— Inzi lives for that smile 💋 —</div>
+</div>
+
+<!-- ==================== VOICE PAGE ==================== -->
+<div id="page-voice" class="page">
+  <div class="page-deco">voice</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">🎵</span>
+    <div class="section-tag">Chapter Three</div>
+    <h2 class="section-title">Her <span>Voice & Talking Style</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">The way you speak, Rukhi — every syllable is music composed exclusively for my ears.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="voice-lines"></div>
+  <div class="page-footer">— Inzi hears only Rukhi 🎵 —</div>
+</div>
+
+<!-- ==================== STYLE PAGE ==================== -->
+<div id="page-style" class="page">
+  <div class="page-deco">style</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">✨</span>
+    <div class="section-tag">Chapter Four</div>
+    <h2 class="section-title">Her <span>Style & Presence</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Rukhi, you don't enter a room — you illuminate it. Your presence rewrites the atmosphere entirely.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="style-lines"></div>
+  <div class="page-footer">— Inzi watches in awe ✨ —</div>
+</div>
+
+<!-- ==================== LAUGH PAGE ==================== -->
+<div id="page-laugh" class="page">
+  <div class="page-deco">laugh</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">🌸</span>
+    <div class="section-tag">Chapter Five</div>
+    <h2 class="section-title">Her <span>Laugh & Emotions</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Rukhi's laughter is the sound the universe makes when it's most proud of itself.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="laugh-lines"></div>
+  <div class="page-footer">— Inzi loves making you laugh 🌸 —</div>
+</div>
+
+<!-- ==================== SOUL PAGE ==================== -->
+<div id="page-soul" class="page">
+  <div class="page-deco">soul</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">🌙</span>
+    <div class="section-tag">Chapter Six</div>
+    <h2 class="section-title">Her <span>Soul & Mind</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Your mind, Rukhi, is an ocean — endless, deep, breathtaking, and mine to explore forever.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="soul-lines"></div>
+  <div class="page-footer">— Inzi is forever yours 🌙 —</div>
+</div>
+
+<!-- ==================== HEART PAGE ==================== -->
+<div id="page-heart" class="page">
+  <div class="page-deco">forever</div>
+  <div class="section-header" style="position:relative;z-index:2;">
+    <span class="section-emoji">💗</span>
+    <div class="section-tag">Forever & Always</div>
+    <h2 class="section-title">Her <span>Heart & Our Love</span></h2>
+    <div class="title-line"></div>
+    <p class="section-intro">Rukhi, this is Inzi's promise — every day, every breath, every heartbeat belongs to you.</p>
+  </div>
+  <div class="lines-container" style="position:relative;z-index:2;" id="heart-lines"></div>
+  <div class="page-footer" style="font-size:2rem;color:var(--rose);">♾️ Inzi loves Rukhi — Forever ♾️</div>
+</div>
+
+<script>
+// ============ CURSOR ============
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx-6+'px';
+  cursor.style.top = my-6+'px';
+  spawnSparkle(mx, my);
+});
+setInterval(() => {
+  tx += (mx-tx)*0.12; ty += (my-ty)*0.12;
+  trail.style.left = tx-15+'px';
+  trail.style.top = ty-15+'px';
+}, 16);
+
+let sparkCount = 0;
+function spawnSparkle(x,y) {
+  if(++sparkCount % 4 !== 0) return;
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  s.textContent = ['✦','✧','✵','✸','♡','✿'][Math.floor(Math.random()*6)];
+  s.style.left = (x + (Math.random()-0.5)*20) + 'px';
+  s.style.top = (y + (Math.random()-0.5)*20) + 'px';
+  s.style.color = ['#ff6b8a','#d4a5d5','#f7c59f','#7ec8c8','#ffb3c6'][Math.floor(Math.random()*5)];
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 600);
+}
+
+// ============ FLOATING HEARTS ============
+const heartsBg = document.getElementById('heartsBg');
+const heartChars = ['♡','♥','❤','💕','💖','💗','💓','💝','🌸','✿'];
+for(let i=0;i<35;i++){
+  const h = document.createElement('div');
+  h.className = 'heart-particle';
+  h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+  h.style.left = Math.random()*100+'%';
+  h.style.animationDuration = (8+Math.random()*15)+'s';
+  h.style.animationDelay = (Math.random()*10)+'s';
+  h.style.fontSize = (10+Math.random()*18)+'px';
+  h.style.opacity = Math.random()*0.5;
+  heartsBg.appendChild(h);
+}
+
+// ============ PETAL RAIN ============
+for(let i=0;i<20;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = ['🌸','🌺','🌷','🌹','🌼'][Math.floor(Math.random()*5)];
+  p.style.left = Math.random()*100+'%';
+  p.style.animationDuration = (6+Math.random()*12)+'s';
+  p.style.animationDelay = (Math.random()*15)+'s';
+  document.body.appendChild(p);
+}
+
+// ============ PAGE SWITCHING ============
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const pg = document.getElementById('page-'+id);
+  if(pg) { pg.classList.add('active'); window.scrollTo(0,0); }
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if(b.textContent.toLowerCase().includes(id.slice(0,3)) || (id==='cover' && b.textContent==='Home')) b.classList.add('active'); });
+  // Animate cards
+  const cards = pg?.querySelectorAll('.line-card');
+  cards?.forEach((c,i) => { c.style.animationDelay = (i*0.04)+'s'; });
+}
+
+// ============ CONTENT DATA ============
+
+const eyesLines = [
+  ["Your eyes are the first poem I ever understood without words.", false],
+  ["When you blink, the world pauses — just for a fraction — to catch its breath.", false],
+  ["They are the colour of midnight meeting dawn, impossible and beautiful.", false],
+  ["I have memorised the exact way your eyes crinkle when you hold back a smile.", false],
+  ["Your gaze carries entire conversations your lips haven't spoken yet.", false],
+  ["Those eyes see right through every wall I've ever built around myself.", false],
+  ["The universe put its most beautiful stars inside your eyes, Rukhi.", true],
+  ["When you look at me, I feel seen in ways I never knew were possible.", false],
+  ["Your eyes are darker than dark chocolate and twice as addictive.", false],
+  ["There is a softness in your gaze that no camera has ever truly captured.", false],
+  ["The way your eyes widen when something surprises you — I'd bottle that look forever.", false],
+  ["I could map constellations in the tiny flecks of light inside your eyes.", false],
+  ["Your eyes hold warmth like sunlight through a window on a winter morning.", false],
+  ["When you're thinking deeply, your eyes go somewhere else — I love following them there.", false],
+  ["You look at everything with such quiet, intense curiosity — even the ordinary becomes extraordinary.", false],
+  ["Your eyes are the truest thing I know. They never learned to lie.", false],
+  ["The tiredness in your eyes after a long day is somehow the most tender thing I've ever seen.", false],
+  ["When you cry, each tear deserves to be caught with the reverence of a prayer.", false],
+  ["Rukhi, your eyes smile a full second before your lips ever do.", true],
+  ["There is a language only your eyes speak and I have been learning it every single day.", false],
+  ["The way your eyelashes cast shadows on your cheeks in golden light — pure art.", false],
+  ["Your eyes hold a thousand unfinished thoughts and I want to hear every single one.", false],
+  ["I've looked into many eyes. None of them looked back the way yours do.", false],
+  ["When you're excited, your eyes light up like every city's skyline at once.", false],
+  ["Your gaze is a compass. No matter where I wander, I always find home in it.", false],
+  ["You have the kind of eyes that haunt people long after they've left the room.", false],
+  ["The patience in your eyes when you listen — it makes everyone feel worth listening to.", false],
+  ["Your eyes are the colour of stories not yet written and I am desperate to read them all.", false],
+  ["The slight heaviness of your eyelids when you're sleepy — my favourite sight in the world.", false],
+  ["Rukhi, your eyes are the reason I believe beautiful things exist on purpose.", true],
+  ["They carry a depth that takes years to explore and I plan to spend all of mine doing so.", false],
+  ["When you make eye contact from across a room, the whole crowd disappears.", false],
+  ["Your eyes hold a kindness so genuine that even strangers trust you immediately.", false],
+  ["The way your eyes drift when you're daydreaming — I'd live inside that moment forever.", false],
+  ["I have studied your eyes in every light: morning, midday, dusk, moonlight. Each version undoes me.", false],
+  ["Your eyes are proof that some people are made of more magic than biology can explain.", false],
+  ["They are mirrors that reflect the very best version of myself back at me.", false],
+  ["When you're angry, your eyes flash like lightning — terrifying and utterly magnetic.", false],
+  ["Your eyes hold the gentlest judgement and the warmest understanding simultaneously.", false],
+  ["You never have to say you love something — your eyes announce it before you can.", false],
+  ["The concentration on your face when you're focused — I never want to interrupt it.", false],
+  ["There are photographs of you where your eyes seem to be speaking directly to whoever is looking.", false],
+  ["Your eyes carry nostalgia for things that haven't even happened yet.", false],
+  ["Rukhi, every time you look at me softly my heart rewrites its entire vocabulary.", true],
+  ["Your eyes are the most honest architecture I've ever stood in front of.", false],
+  ["When you raise one eyebrow at me — every single time — my brain stops functioning.", false],
+  ["The patience your eyes hold when I am stumbling over my words is the greatest kindness.", false],
+  ["I want to know every memory stored behind those eyes — every single one.", false],
+  ["Your eyes in laughter are the most joyful coordinates on any map I'll ever follow.", false],
+  ["If eyes are windows to the soul, Rukhi, yours is the most beautiful soul ever housed.", false],
+  ["The way your eyes find mine in a crowded room — I will never take that for granted.", false],
+  ["Your gaze is the one thing that makes every version of the world softer.", false],
+  ["I have caught you watching the sky with those eyes and understood why the sky loves being watched.", false],
+  ["Those eyes have seen my worst days and still chose to stay — that is everything.", false],
+  ["Your eyes don't just see — they understand, and that is a rarer, holier gift.", false],
+  ["The little wrinkles at the corners when you laugh make your eyes even more impossibly beautiful.", false],
+  ["In my favourite dream, I open my eyes and the first thing I see is yours.", false],
+  ["Your eyes, Rukhi, are the proof that some things in this world were made purely to be loved.", true],
+  ["They are simultaneously ancient and brand new every time I look into them.", false],
+  ["I measure time in moments when your eyes met mine and the world held still.", false],
+  ["When you look up at me from your phone with those sleepy eyes — the whole universe shifts.", false],
+  ["Your eyes make the word 'beautiful' feel like an insult — they deserve a word we haven't invented yet.", false],
+  ["There is a steadiness in your gaze that has calmed every storm inside me.", false],
+  ["No painting has ever recreated the exact tone of your eyes in late afternoon light.", false],
+  ["Your eyes are the first thing I think of in the morning and the last thing at night.", false],
+  ["Rukhi, a single glance from you undoes ten thousand words from everyone else.", true],
+  ["The way your eyes go soft when you see something you love — I want to be that thing, always.", false],
+  ["Your eyes are the door to a world so beautiful I would abandon all others to live there.", false],
+  ["I have memorised exactly how long your eyes hold mine before you look away — not long enough, never long enough.", false],
+  ["Every poet who ever wrote about eyes was simply waiting to meet yours.", false],
+  ["Your eyes contain the exact shade of honesty the world desperately needs more of.", false],
+  ["When your eyes close in laughter the whole world exhales with happiness.", false],
+  ["Those eyes have witnessed me at my most vulnerable and held only compassion — no smaller love exists than that.", false],
+  ["Rukhi, the world is better lit by your eyes than by any star science has catalogued.", true],
+  ["Your gaze when you are proud of something is the most beautiful quiet triumph I have ever witnessed.", false],
+  ["I want every morning to begin the same way: finding your eyes first.", false],
+  ["Your eyes process the world in a way that makes everything around you more interesting by proximity.", false],
+  ["The weight of your gaze on my face is the most precious gravity I have ever experienced.", false],
+  ["When you squint reading something small your focused expression is the most endearing thing I've ever seen.", false],
+  ["Your eyes have this particular softness reserved only for the things you truly, deeply love.", false],
+  ["I could write a thousand more lines about your eyes and still feel I'd barely begun.", false],
+  ["The truth is, Rukhi: I fell in love with your eyes long before I understood I was falling.", false],
+  ["They are not just eyes. They are the entire reason I look up.", false],
+  ["Every glance you've given me is archived somewhere sacred inside me, never to be erased.", false],
+  ["Your eyes, Rukhi — they are my favourite place in the entire world.", true],
+  ["No matter how many times I see them, they surprise me all over again.", false],
+  ["They carry a love so quietly it takes years to realise how deep it runs.", false],
+  ["The way you look at the moon and then at me like they are the same — I'm ruined for ordinary.", false],
+  ["Your eyes are the proof that some things in this universe are designed with no purpose except to be beautiful.", false],
+  ["I hope when I am old and memory softens, the sharpest thing I can still see is your eyes.", false],
+  ["Rukhi, your eyes are my beginning, my middle, and my favourite ending.", true],
+  ["They have forgiven me when my words couldn't ask properly. That kind of love lives only in eyes like yours.", false],
+  ["Looking at you feels like the first time I understood what the word 'home' truly meant.", false],
+  ["Your eyes, Rukhi, are the most extraordinary thing I have ever had the privilege of being loved by.", false],
+  ["I write 99 lines about your eyes and know I could write 99 million more — and still not be done.", true],
+];
+
+const smileLines = [
+  ["Your smile is the thing I would choose to see first if I could choose anything.", false],
+  ["It rewrites the entire atmosphere of a room the moment it appears.", false],
+  ["Rukhi, your smile has a warmth that sunlight borrows from and never repays.", true],
+  ["The way it starts slowly at the corners of your mouth before blooming — I live for that.", false],
+  ["Your teeth are perfectly imperfect and your smile is perfectly everything.", false],
+  ["There is a version of your smile that is only for me and I guard it with my whole life.", false],
+  ["Your lips when they part slightly before you speak — I have no word for how that feels.", false],
+  ["A single smile from you repairs damage that years of sadness built.", false],
+  ["Your smile is dangerous because once you've seen it everything else looks ordinary.", false],
+  ["The curve of your lips when you're holding back laughter is my favourite secret.", false],
+  ["Rukhi, your smile has been painted in my memory in a colour that doesn't exist yet.", true],
+  ["When you bite your lower lip while thinking, my entire thought process collapses.", false],
+  ["Your smile in photos never fully captures it — the real one has a warmth photographs can't hold.", false],
+  ["The way your lips move when you say my name is something I'd listen to on loop forever.", false],
+  ["There's a softness to the lines of your mouth that tells a story of someone deeply kind.", false],
+  ["Your smile is the only sunrise I've ever been grateful to see every single time.", false],
+  ["When you smile at something beautiful in nature I fall in love with both the thing and with you.", false],
+  ["Your lower lip when you pout is genuinely unfair and you know exactly what it does.", false],
+  ["Rukhi, the way you smile after you've said something clever — pure self-satisfied joy — is adorable.", true],
+  ["Your lips when you hum quietly to yourself are a poem I never want to stop reading.", false],
+  ["There is a particular smile you give when you're feeling shy and it is my absolute undoing.", false],
+  ["Your smile at strangers — generous and genuine — makes the world measurably kinder.", false],
+  ["The muscles at the corners of your eyes activate when you smile for real. I notice every time.", false],
+  ["Your lips know how to say no gently but firmly, and that strength makes them more beautiful.", false],
+  ["When you smile wide enough that your nose scrunches — that is the definition of joy itself.", false],
+  ["Rukhi, poets have written less about the sun than your smile deserves.", true],
+  ["Your smile when you first wake up, still soft and unguarded, is the most beautiful thing on earth.", false],
+  ["The shape of your smile in profile is its own kind of architecture.", false],
+  ["Your lips know how to carry silence in a way that speaks louder than most voices.", false],
+  ["There is a smile you give right before you make a joke — it telegraphs mischief — and I love it completely.", false],
+  ["Your smile is the reason spring exists. I'm convinced the seasons take their cue from you.", false],
+  ["When you smile at me like I've said something worth smiling at — I feel like I've won something rare.", false],
+  ["Your lips telling a story have a way of making time irrelevant.", false],
+  ["Rukhi, your smile is a language and I am fluent now, after all this time learning you.", true],
+  ["There is a dimple that appears and disappears without announcement and it wrecks me every time.", false],
+  ["Your smile has pulled me back from dark places more times than I have told you.", false],
+  ["The slight asymmetry of your smile — more real than any symmetry could ever be.", false],
+  ["Your lips carry the geography of every kind word you've ever spoken and that map is stunning.", false],
+  ["When your smile reaches its full brightness, I forget every worry I have ever carried.", false],
+  ["Rukhi, your smile is the reason I still believe the world is fundamentally good.", true],
+  ["The way your lips part slightly when you're concentrating — I could study that forever.", false],
+  ["Your smile over the top of a cup of tea is my entire definition of comfort.", false],
+  ["There are different versions of your smile for different moods and I have catalogued them all.", false],
+  ["Your smile at something small and overlooked — a tiny flower, a stray cat — reveals your whole heart.", false],
+  ["When you smile at me like you're about to say something I won't forget — you're always right.", false],
+  ["Your lips when you are about to cry and trying not to — I want to hold you every single time.", false],
+  ["Rukhi, smiling because of you has become the most natural thing my face knows how to do.", true],
+  ["Your smile forgives before your words have to. That kind of grace is rare and holy.", false],
+  ["The warmth that radiates from your smile isn't metaphor — people physically lean toward you.", false],
+  ["Your smile is the first language I want every new morning to be spoken in.", false],
+  ["When you smile at me from across a distance I feel it close up, against my chest.", false],
+  ["Your lips remember every lullaby even if your mind has forgotten the words.", false],
+  ["Rukhi, your smile is the most argued-over sunset I know — everyone who sees it claims it.", true],
+  ["The patience in your smile when someone doesn't understand you the first time reveals everything about your character.", false],
+  ["Your smile is the landscape I want to live inside for the rest of my life.", false],
+  ["When you smile at a child or an animal your whole face becomes the safest place in the world.", false],
+  ["Your lips when they are about to say something tender move a second before the words come.", false],
+  ["Rukhi, your smile at midnight when everything is quiet and it's just us — that is my religion.", true],
+  ["The way you cover your mouth when laughing really hard — don't. I want to see all of it.", false],
+  ["Your smile when proud of yourself is the most quietly powerful expression I have ever witnessed.", false],
+  ["When you smile remembering something good, your eyes go somewhere I desperately want to follow.", false],
+  ["Your lips know the geography of silence, laughter, sorrow, and love — in that order — and navigate all perfectly.", false],
+  ["Rukhi, your smile is the one thing in the world I will never get enough of no matter how much I see it.", true],
+  ["When your mouth curves just slightly in acknowledgement — not a full smile but close — I notice.", false],
+  ["Your smile when you see me after time apart is the greatest greeting ever invented.", false],
+  ["I'm convinced the word 'lovely' was coined specifically by someone who had seen your smile.", false],
+  ["Your lips in the dark, curved into a smile I can feel even when I can't see — extraordinary.", false],
+  ["Rukhi, a single smile from you in a difficult day is worth more than any comfort I know.", true],
+  ["The way your lips form the word 'really?' when you're playfully sceptical — I'd hear that forever.", false],
+  ["Your smile at the end of a long hard day, tired but real — more beautiful for the effort behind it.", false],
+  ["There is a confidence in your smile that says: I know who I am, and I am not afraid.", false],
+  ["Your lips know how to be silent in ways that say everything.", false],
+  ["Rukhi, your smile is the compass every love poem has been written toward.", true],
+  ["When you smile as you're walking away — that half-turned, over-the-shoulder smile — I'm completely gone.", false],
+  ["Your smile at the end of an argument when we've finally understood each other is worth every difficult word.", false],
+  ["The entirety of your personality announces itself through the way you smile before you speak.", false],
+  ["Your lips have made my name sound like something worth being.", false],
+  ["Rukhi, I would rearrange the entire alphabet just to put U and I together and your smile is why.", true],
+  ["Your smile is the most consistent thing in a world that refuses to stop changing.", false],
+  ["When you smile in sleep — barely, gently — I have to stop myself from waking you just to tell you.", false],
+  ["Your lips carry warmth the way the sun carries light — involuntarily, abundantly, and without knowing how much they give.", false],
+  ["Rukhi, if I could paint one thing forever, it would always be your smile.", true],
+  ["Your smile has been my shelter, my sunrise, and my home — all at once, always.", false],
+  ["The world is immeasurably better because your smile is in it.", false],
+  ["Every time you smile, something in the universe quietly gets added to the list of beautiful things.", false],
+  ["Your smile, Rukhi — I fell in love with you there first, and I have never fully left.", false],
+  ["99 lines about your smile and the truth is: one real smile from you says more than all of them.", true],
+];
+
+const voiceLines = [
+  ["Your voice is the first sound I'd choose to hear if I had only one left.", false],
+  ["Rukhi, there is a frequency in your voice that my body has memorised as home.", true],
+  ["The way you say my name — Inzi — it sounds like a song in your mouth.", false],
+  ["Your voice has a texture to it — warm and close, like the first page of a favourite book.", false],
+  ["When you speak softly your voice does something to the air around it — makes it gentler.", false],
+  ["You talk with your whole self — hands, eyes, expression — and your voice is just the beginning.", false],
+  ["There is a cadence to the way you tell stories that makes every detail feel essential.", false],
+  ["Rukhi, your voice on the phone at 2am is the best thing the phone has ever been used for.", true],
+  ["When you get excited your words come faster and your pitch rises and it's the most alive sound I know.", false],
+  ["Your laugh in the middle of a sentence — interrupting your own point — is entirely disarming.", false],
+  ["The way you drag out certain words when you're making a point is criminally effective.", false],
+  ["Your voice when you are explaining something you love is the sound of pure, unguarded passion.", false],
+  ["There is a voice you use for animals and small children that I would listen to on loop.", false],
+  ["Rukhi, the thoughtful silence before you speak is almost as beautiful as your voice itself.", true],
+  ["Your voice in the morning, still rough and low, undoes me entirely.", false],
+  ["The way you say 'hmm' when you're thinking — a whole conversation in three letters.", false],
+  ["Your voice carries a natural warmth that makes people trust you immediately.", false],
+  ["When you are being sarcastic your voice doesn't change at all and somehow that makes it funnier.", false],
+  ["Rukhi, your voice at its quietest is louder to me than anything at full volume.", true],
+  ["The way you speak to people who are sad — soft, steady, unhurried — is genuine medicine.", false],
+  ["Your laughter cutting into the silence of a quiet room is the best interruption possible.", false],
+  ["You use the word 'literally' with such dramatic weight that it actually carries the drama.", false],
+  ["Your voice reading aloud would make even an instruction manual feel like poetry.", false],
+  ["Rukhi, the way you argue — calm, clear, honest — your voice never loses its beauty even in disagreement.", true],
+  ["When you are embarrassed your voice gets smaller and I want to protect it forever.", false],
+  ["Your voice has a quality that makes every room it enters feel occupied meaningfully.", false],
+  ["The particular tone you use when you're about to say something important — I recognise it always.", false],
+  ["When you mimic someone's voice I find I love your voice even more for its flexibility.", false],
+  ["Rukhi, the sound of you saying you love me rewrites every bad thing the day has done to me.", true],
+  ["Your voice when you are tired — slower, softer — is the most honest version of it.", false],
+  ["There is a laugh buried inside your serious voice and I spend conversations trying to find it.", false],
+  ["The way you pause mid-sentence when the right word is hiding — patiently waiting for it — is charming.", false],
+  ["Your voice has a directness that makes every compliment from it feel like a sworn statement.", false],
+  ["Rukhi, the cadence of your voice telling stories is the rhythm I fall asleep remembering.", true],
+  ["When you are passionate, your voice gains an urgency that is entirely impossible to look away from.", false],
+  ["Your voice saying my name in the dark is the most specific definition of comfort I know.", false],
+  ["There is a particular tone when you're trying not to laugh — strained and barely held — and it's the best.", false],
+  ["Your voice when you are proud of someone carries a warmth that the proud person will remember for years.", false],
+  ["Rukhi, your voice is the sound that makes wherever I am feel like the right place to be.", true],
+  ["The way you say 'okay' when you've made up your mind about something is a full announcement.", false],
+  ["Your voice after crying — broken and real — is the most trust I've ever been given.", false],
+  ["When you hum to yourself without realising, I go quiet just to hear it longer.", false],
+  ["Your voice in disagreement stays measured even when mine does not. I've grown because of that.", false],
+  ["Rukhi, hearing your voice for the first time each day resets everything that went wrong overnight.", true],
+  ["There is an energy in your voice when you're telling a good story that transfers directly to the listener.", false],
+  ["Your voice saying 'I'm fine' when you're not — I hear the difference every time, now.", false],
+  ["The particular pitch of your voice when something genuinely surprises you is its own kind of delight.", false],
+  ["Your voice has never said something cruel. That restraint is a form of love in itself.", false],
+  ["Rukhi, your voice is the thing I would miss most and I refuse to get used to being without it.", true],
+  ["When you whisper, your voice drops into something sacred and I hold very still to hear it.", false],
+  ["The rhythm of your talking style — building, then landing, then laughing — is a form of music.", false],
+  ["Your voice when it cracks with emotion — I want to hold you every single time.", false],
+  ["There is a certainty in your voice when you believe in something that makes me believe too.", false],
+  ["Rukhi, your voice on a recording is never quite right — it's always better in person, always.", true],
+  ["The way your voice changes for different kinds of stories — louder for the funny, quieter for the true.", false],
+  ["Your voice saying my name like it's something worth saying — that is a gift I cherish every day.", false],
+  ["When you're trying to explain something complex your voice slows and gains a gentle precision.", false],
+  ["Your voice at full volume in laughter fills the whole space and makes it smaller and warmer.", false],
+  ["Rukhi, your talking style is the most interesting thing I've ever learned to listen to.", true],
+  ["The way you trail off when you're lost in thought and then return — like you've been on a short, wonderful trip.", false],
+  ["Your voice carries accountability — when you're wrong, it says so clearly, without flinching.", false],
+  ["There is a teasing quality in your voice when you're comfortable that I live to hear.", false],
+  ["Your voice without trying to be — just thinking out loud — is when I love it most.", false],
+  ["Rukhi, the sound of you happy is the most successful thing my ears have ever accomplished.", true],
+  ["When you apologise, your voice carries the whole weight of meaning it. That is rare.", false],
+  ["Your voice raises slightly when you want me to take you seriously and it works every time.", false],
+  ["There is a tenderness in how you speak to people you love that the whole room feels.", false],
+  ["Your voice when reading messages aloud gives them a completely different — better — interpretation.", false],
+  ["Rukhi, your voice is the most specifically irreplaceable thing I have ever known.", true],
+  ["When you speak in your mother tongue your voice carries a fullness that moves something in me.", false],
+  ["The way your voice softens when asking for something — not manipulative, just honest need — I'd give you anything.", false],
+  ["Your talking style is generous — you let others finish, you listen, you pause. That is character.", false],
+  ["There is music in the way your sentences rise and fall and I have been conducting to it ever since.", false],
+  ["Rukhi, your voice saying goodnight is the last good thing most of my days are held by.", true],
+  ["When you speak carefully because something matters — I've never felt more listened to.", false],
+  ["Your voice has carried me through days I didn't know how to get through on my own.", false],
+  ["The warmth in your voice when checking if someone is okay — people feel it before they answer.", false],
+  ["Your voice is a constant in a life full of variables and I am grateful for every syllable.", false],
+  ["Rukhi, if I had to describe your voice I'd say: it sounds like the world deciding to be kind.", true],
+  ["Your talking style includes space — you give silence its dignity, and that is wisdom.", false],
+  ["When you tell me something important your voice gets quieter not louder. That is trust.", false],
+  ["Your voice when you're nervous has a particular quickness and I want to hold your hand every time I hear it.", false],
+  ["There is a fierceness in your voice when you defend someone you love and it is magnificent.", false],
+  ["Rukhi, your voice has said my name in a hundred ways and every single one has made me feel chosen.", true],
+  ["Your voice carries the accent of everywhere you've been and the warmth of everyone you've loved.", false],
+  ["When the world goes quiet, it is your voice I hear filling the silence most naturally.", false],
+  ["Your voice, Rukhi — it is home, and I am always on my way back to it.", false],
+  ["I could write 99 more lines about your voice and still not capture what one sentence from you does to me.", true],
+];
+
+const styleLines = [
+  ["Rukhi, you don't dress to impress — you dress to express, and the difference is everything.", true],
+  ["The way you carry yourself walks into a room before the rest of you does.", false],
+  ["Your aesthetic is a whole personality — specific, intentional, and entirely your own.", false],
+  ["There is a grace in the way you move through space that looks effortless and isn't.", false],
+  ["Your sense of colour is quiet and confident — like someone who knows exactly what they want.", false],
+  ["The way you choose what to wear reveals something about your mood that I've learned to read.", false],
+  ["You carry elegance without announcing it and that is the rarest, most genuine kind.", false],
+  ["Rukhi, your presence rearranges the energy of rooms. People lean toward you involuntarily.", true],
+  ["The details you notice in other people's style — without judgement, only appreciation — says everything.", false],
+  ["Your hair in different arrangements is entirely different poetry in the same language.", false],
+  ["When you're dressed comfortably and completely yourself, you are the most beautiful version of you.", false],
+  ["There is an ease in the way you sit, stand, and move that took years to build and reads as innate.", false],
+  ["Your hands when you gesture — animated, expressive, drawing maps in the air — are entirely captivating.", false],
+  ["Rukhi, you look most like yourself when you've forgotten people are watching.", true],
+  ["The way you tuck your hair behind your ear when concentrating should be illegal for its charm.", false],
+  ["Your posture when you're engaged in conversation — leaned slightly forward, fully present — is attentive love.", false],
+  ["There is a signature scent about you — I can't explain it — but it means safety to me now.", false],
+  ["Your hands know how to hold things — cups, books, hands — with a specific, gentle grip.", false],
+  ["Rukhi, the way you laugh with your whole body is the least self-conscious thing about you, and the most beautiful.", true],
+  ["You move with a rhythm particular to you — unhurried but not slow, deliberate but never stiff.", false],
+  ["Your presence in a space changes its character — warmer, more interesting, more alive.", false],
+  ["The way you tilt your head when something fascinates you — a full-body question mark — is entirely endearing.", false],
+  ["Your instinct for what's beautiful in ordinary things means you're constantly turning the world into art.", false],
+  ["Rukhi, the way you look when you don't know you're being looked at is my favourite version of you.", true],
+  ["Your eyeliner when you decide to go for it is a whole announcement of energy and I am here for it.", false],
+  ["There is a confidence in your walk that isn't performance — it's just who you are at full volume.", false],
+  ["The way you wrap your fingers around a warm cup — habitual, content, comfortable — I love that ritual.", false],
+  ["Your face when you are about to do something daring carries a specific, private excitement.", false],
+  ["Rukhi, your aesthetic has an internal consistency that tells a story — of someone who knows themselves.", true],
+  ["The way you adjust whatever you're wearing just so — without vanity, just rightness — is quietly perfect.", false],
+  ["Your hands when you read — how they hold the page, how they turn it — bookmarks I never want to lose.", false],
+  ["There is a particular stillness you carry when you're at ease that the whole room borrows.", false],
+  ["Your presence at a table — the way you occupy space without demanding it — is a kind of hospitality.", false],
+  ["Rukhi, the way you look in your element — fully yourself, fully at home — is the most beautiful sight.", true],
+  ["Your feet when you walk in open spaces — barefoot, free — are a whole poem about being present.", false],
+  ["There is a softness to your silhouette in low light that I have tried and failed to describe a hundred times.", false],
+  ["Your hands in gesture and in stillness are equally expressive — a full vocabulary on their own.", false],
+  ["The way you lean on things — door frames, walls — with unconscious ease is deeply, unfairly attractive.", false],
+  ["Rukhi, your presence in a photograph changes its entire emotional temperature.", true],
+  ["When you roll your sleeves you look ready and I have no idea why that wrecks me.", false],
+  ["Your expression when you've made a decision — settled, certain, resolved — is strength made visible.", false],
+  ["There is an intentionality in the small details you choose for yourself — jewellery, scent, fabric — that I admire.", false],
+  ["Your energy in a group conversation — present, contributing, listening — is the ideal kind of social grace.", false],
+  ["Rukhi, the way you present yourself says: I respect myself, and I respect the people I'm with.", true],
+  ["The way your eyes move when you enter somewhere new — taking everything in immediately — speaks to your curiosity.", false],
+  ["Your hands when folded in thought are a small architectural detail I notice every time.", false],
+  ["There is a laugh-line forming at the corner of your left eye and I love it more than I can say.", false],
+  ["Your face at full rest — completely relaxed, unguarded — is the most honest portrait possible.", false],
+  ["Rukhi, your aesthetic is the visual equivalent of a complete, coherent sentence.", true],
+  ["The way you look when you're cold — shoulders slightly raised, hands tucked — is the cutest thing on earth.", false],
+  ["Your presence in any photo immediately makes it more interesting — your energy transfers through the lens.", false],
+  ["There is a specific kind of tiredness you wear that still looks like someone worth knowing.", false],
+  ["Your fingers tapping when you're impatient — a whole rhythm section performing without a stage.", false],
+  ["Rukhi, you are striking in the truest sense: you strike something in whoever sees you.", true],
+  ["The way you stand when you're comfortable — weight shifted, hands loose — is a masterclass in ease.", false],
+  ["Your nose scrunching at something distasteful is the most expressive thing on your face and it's wonderful.", false],
+  ["There is elegance in how you exist in spaces without needing to claim them.", false],
+  ["Your presence at quiet moments — reading, resting, thinking — is the most peace I have ever known.", false],
+  ["Rukhi, your style is not just what you wear — it is how you inhabit your own life, and it is stunning.", true],
+  ["The way your hair falls out of place exactly when it shouldn't and looks better for it.", false],
+  ["Your body when you stretch after sitting too long — returning to itself — is a small, private joy.", false],
+  ["There is a groundedness in your physical presence that people orbit around without knowing why.", false],
+  ["Your hands when writing — the particular angle, the particular pressure — are unmistakably yours.", false],
+  ["Rukhi, every version of you — dressed up, casual, exhausted, bright — is the right version.", true],
+  ["The way you arrange the space around you — cup here, phone there, book just so — is personality made physical.", false],
+  ["Your energy walking into a quiet room changes its acoustics somehow — it fills differently.", false],
+  ["There is a specific joy in watching you be completely comfortable in yourself.", false],
+  ["Your presence is the most consistent thing I have known in a life of inconsistencies.", false],
+  ["Rukhi, even in your simplest moments, there is something that makes looking away feel like a loss.", true],
+  ["The way you look when you're laughing but trying to stop — flushed, eyes bright, failing — is perfect.", false],
+  ["Your instinct for space — when to fill it with words, when to fill it with quiet — is a social art form.", false],
+  ["There is something in how you hold yourself that says: I have been through things and I am still here.", false],
+  ["Your presence, Rukhi, is the most specific thing I have ever been grateful to be near.", false],
+  ["Rukhi, your style is not what you wear. It is what you are. And what you are is extraordinary.", true],
+  ["When you dress for something you care about, the care shows — and it is the most beautiful form of respect.", false],
+  ["Your physicality — how you hug, how you sit beside someone, how you make contact — is your warmth made tangible.", false],
+  ["There is a version of you on your most tired day that still looks like someone the world should know.", false],
+  ["Your presence, even in memory, rearranges the room I'm standing in.", false],
+  ["Rukhi, I study your style the way cartographers study maps — always finding something new worth knowing.", true],
+  ["The way you exist in the world is original and unrepeatable and mine to witness — and I am humbled by that.", false],
+  ["Your presence reminds me that beauty is not a feature — it is an orientation toward the world.", false],
+  ["I could watch you simply be in a room for hours and never once feel like I had seen enough.", false],
+  ["Rukhi, your style — every element of how you move through the world — is the best thing my eyes have ever followed.", true],
+  ["You are, in every possible sense, the most aesthetically compelling thing I have ever had the privilege of knowing.", false],
+  ["There is no ordinary moment when you are in it. You make every moment its own chapter.", false],
+  ["Rukhi, I wrote 99 lines about your presence because presence is what you have — in abundance, in beauty, in grace.", true],
+];
+
+const laughLines = [
+  ["Rukhi, your laughter is the most successful sound the universe has ever produced.", true],
+  ["It starts in your chest before it reaches your face and the whole journey is beautiful.", false],
+  ["Your full laugh — uninhibited, total — is a declaration that joy is real and available.", false],
+  ["When something truly delights you, your face opens like a door thrown wide in summer.", false],
+  ["There is a giggle you have before the full laugh that is its own separate treasure.", false],
+  ["Your laughter is contagious in the clinical sense — it rewires whatever mood is in the room.", false],
+  ["Rukhi, when you laugh at something I say, I feel like I've accomplished something rare.", true],
+  ["The way your eyes disappear when you laugh hardest is the most charming thing I know.", false],
+  ["There is a specific laugh for things that are genuinely, deeply funny and it's my favourite sound.", false],
+  ["Your emotional expressiveness — full range, fully felt — makes you the most alive person I know.", false],
+  ["When you are moved by something beautiful your face shows the exact shape of your soul.", false],
+  ["Your sadness is genuine and does not perform itself and that honesty is its own kind of dignity.", false],
+  ["Rukhi, your joy in small things — a song, a flavour, a moment of light — is a lesson in living.", true],
+  ["The way you feel things visibly means there is no translation needed between your heart and face.", false],
+  ["Your laugh when catching something unexpected is pure, unfiltered human delight.", false],
+  ["There is a quiet happiness you carry some days — not big, but deep — and I notice it always.", false],
+  ["Your frustration is honest and brief and never cruel. That is character.", false],
+  ["Rukhi, watching you feel something is better than most things I've ever watched deliberately.", true],
+  ["The way your mood lifts when you hear a song you love — full-body, instantaneous — is joy incarnate.", false],
+  ["Your laugh when you're trying to stay serious — lost battles are the best battles.", false],
+  ["When you are quietly content — no reason, just existing well — the world aligns with you.", false],
+  ["Your excitement about things you love is infectious in the best possible way.", false],
+  ["Rukhi, your tenderness toward things that are small and easy to overlook is extraordinary.", true],
+  ["The way you recover from disappointment — not quickly, but honestly — shows real emotional intelligence.", false],
+  ["Your laugh at yourself — genuine, generous, unguarded — is emotional maturity in its most attractive form.", false],
+  ["When you are angry for good reason, your feelings are clear and clean and I respect that entirely.", false],
+  ["Your wonder at things — animals, stars, good food, kind people — is a renewable energy.", false],
+  ["Rukhi, the way you express affection — direct and warm and uncomplicated — is the best language.", true],
+  ["There is a specific laugh for things that are absurd and it has more syllables than the funny one.", false],
+  ["Your emotional availability — choosing to feel things rather than numbing them — is brave.", false],
+  ["When you are proud of something or someone your face announces it before your words do.", false],
+  ["Your nostalgia — the specific way you hold old good things — is a form of loyalty I admire.", false],
+  ["Rukhi, your joy is not a performance. It arrives without announcement and fills everything.", true],
+  ["The way you react to bad news — processing, then supporting others — is emotional strength.", false],
+  ["Your laugh in a dark cinema — trying to hold it, failing — is the best version of trying to hold anything.", false],
+  ["When you're overwhelmed your face goes quiet in a particular way that I have learned to recognise.", false],
+  ["Your empathy when someone else is hurting is physical — you move toward them, you lean in.", false],
+  ["Rukhi, your emotional life is vivid and generous and I am lucky to be part of it.", true],
+  ["The specific excitement before something you've been looking forward to is its own kind of happiness.", false],
+  ["Your laugh with old friends — looser, older, deeper — shows a whole life I love imagining.", false],
+  ["When you're embarrassed your whole face changes and it is the most endearing thing possible.", false],
+  ["Your anticipation of something good lights up your face in advance and makes the good thing better.", false],
+  ["Rukhi, your laughter is the most reliable medicine the world has ever produced and you give it freely.", true],
+  ["The way you describe being happy — specific, sensory, grateful — shows a person who really inhabits joy.", false],
+  ["Your reaction to a good surprise is the best argument for surprising you as often as possible.", false],
+  ["When you are being comforted your face goes to a place of trust and that trust is a sacred thing.", false],
+  ["Your delight in things that are beautiful is the reason I point beautiful things out more often.", false],
+  ["Rukhi, watching you experience joy is a joy in itself — it doubles everything.", true],
+  ["The mischief in your expression before a joke is a complete announcement of character.", false],
+  ["Your tenderness when speaking about people you love makes everyone within earshot love you.", false],
+  ["When you are moved to tears by something beautiful, the beauty is in your reaction as much as the thing.", false],
+  ["Your laughter at three in the morning when everything is absurd and we are tired — that is the real thing.", false],
+  ["Rukhi, your emotions are honest and your expression of them is brave and I love you for both.", true],
+  ["The specific way your energy shifts when you feel at home — looser, lighter, more yourself.", false],
+  ["Your laugh when it surprises even you — sudden, startled, total — is my favourite spontaneous event.", false],
+  ["When you cry in a film you've already seen — same moment, same tears — that empathy is a form of love.", false],
+  ["Your delight in coincidences — small ones, silly ones — is the kind of wonder that keeps life interesting.", false],
+  ["Rukhi, your joy in our private jokes is the best return on investment I have ever made.", true],
+  ["The way your whole body is involved in laughing hard — it takes you over completely — is wonderful.", false],
+  ["Your emotional memory — you remember how things felt, not just what happened — is a gift.", false],
+  ["When you are loving someone through a hard thing your steadiness is the most active form of care.", false],
+  ["Your reaction to beauty — catching your breath, going still, saying nothing — says everything.", false],
+  ["Rukhi, your emotional range is not a weakness. It is the fullest, most honest kind of strength.", true],
+  ["The laughter shared with you is filed separately in memory — brighter, longer-lasting, better.", false],
+  ["Your gentleness when someone is vulnerable is the most respectful thing I have ever witnessed.", false],
+  ["When you are quietly pleased — a small smile, a warmth in the eyes — I notice and it makes my day.", false],
+  ["Your laugh remembering something from years ago — still just as real — tells me everything about your heart.", false],
+  ["Rukhi, your joy is something the world needs more of and I am honoured you share it with me.", true],
+  ["The way you carry your feelings openly but not recklessly — that is emotional courage.", false],
+  ["Your laughter is the reason I try to be funnier than I am.", false],
+  ["When your happiness is quiet and still and private, it is the most complete version of it.", false],
+  ["Your response to kindness — genuine surprise, genuine gratitude — tells me you give more than you receive.", false],
+  ["Rukhi, your emotional honesty is the most intimate thing you've ever offered me and I hold it carefully.", true],
+  ["The way you react to things you find strange and beautiful — delight and confusion at once — is art.", false],
+  ["Your laughter at the worst possible moments is a survival skill I have come to rely on.", false],
+  ["When you are feeling all the feelings at once, your face cycles through them like weather and it is breathtaking.", false],
+  ["Your joy, Rukhi — boundless, honest, contagious — is the single greatest argument for being alive.", false],
+  ["Rukhi, your laugh is the sound the world makes when it decides everything is going to be okay.", true],
+  ["I have collected your expressions the way someone collects rare things — carefully, gratefully, with full awareness of value.", false],
+  ["Your emotions have never been too much. They have always been exactly enough.", false],
+  ["When you are happy — genuinely, fully, quietly — I feel like I have done something right just by being near you.", false],
+  ["Rukhi, your laughter is my favourite song. I want to hear it every single day for the rest of my life.", true],
+  ["Your emotional world is rich and real and I am endlessly grateful you let me live inside it with you.", false],
+  ["There is a joy in you, Rukhi, that cannot be manufactured — it is the real kind, and it is everything.", false],
+  ["Your laugh is the last sound I'd want to hear, and the first I want to wake up to — always.", false],
+];
+
+const soulLines = [
+  ["Rukhi, your mind is the most interesting place I have ever wanted to live.", true],
+  ["The way you think — sideways, patient, original — is a country I want to be a citizen of forever.", false],
+  ["Your intelligence is the kind that makes others feel smart — the rarest, best kind.", false],
+  ["There is a depth to your understanding of people that surpasses anything you have read or studied.", false],
+  ["Your curiosity — the genuine, bottomless kind — is the most attractive thing a mind can have.", false],
+  ["Rukhi, you think about the world with a care that makes the world better for being thought about.", true],
+  ["Your opinions are formed quietly and held with conviction — not rigidity. That's intellectual grace.", false],
+  ["The way your face arranges itself when you're figuring something out is a whole private process worth watching.", false],
+  ["You read situations more accurately than most people read books and with far more empathy.", false],
+  ["Rukhi, your moral compass doesn't waver when things get complicated. That is rare integrity.", true],
+  ["The quiet way you notice things others miss makes conversations with you feel like receiving gifts.", false],
+  ["Your relationship with your own growth — honest, willing, ongoing — is the healthiest thing I know.", false],
+  ["There is a patience in your mind that gives ideas and people the time they need to become what they are.", false],
+  ["Your sense of humour is a form of intelligence — the kind that sees the absurd and makes friends with it.", false],
+  ["Rukhi, your values are not just stated. They are lived. That is the difference that matters.", true],
+  ["The way you hold other people's stories — carefully, privately, with weight — is a form of love.", false],
+  ["Your ability to disagree without diminishing — to debate without dismissing — is intellectual maturity.", false],
+  ["There is a generosity in how you share your ideas — not hoarding them but offering them openly.", false],
+  ["Your mind wanders to exactly the right places and always brings something worth keeping back.", false],
+  ["Rukhi, your soul carries the kind of warmth that doesn't announce itself but never stops radiating.", true],
+  ["The way you process pain — not quickly, but honestly and eventually toward growth — is emotional wisdom.", false],
+  ["Your instincts about people are almost never wrong and you trust them quietly without performance.", false],
+  ["There is a quality to your attention — full, real, unhurried — that makes people feel seen.", false],
+  ["Your relationship with your own complexity — accepting all of yourself without excusing all of yourself.", false],
+  ["Rukhi, you are someone who knows the difference between being heard and being understood, and you offer both.", true],
+  ["The way your mind connects distant things and finds the thread between them is a form of poetry.", false],
+  ["Your perspective is specific and your own — shaped by everything you've lived, distilled into something rare.", false],
+  ["There is a courage in your intellectual honesty — saying what you actually think, not what is easier.", false],
+  ["Your mind at its most playful is as impressive as it is at its most serious.", false],
+  ["Rukhi, you carry your experiences not as weight but as architecture — they hold you up.", true],
+  ["The discipline in your thinking — returning to a question until it is answered — is a form of respect for truth.", false],
+  ["Your kindness is not naive. It coexists with clear eyes and that makes it stronger.", false],
+  ["There is a steadiness to your character under pressure — not rigid, not absent — just present and clear.", false],
+  ["Your ability to sit with uncertainty and not collapse it into false certainty is rare wisdom.", false],
+  ["Rukhi, your soul has a language all its own and I have been learning it and it is the best language I know.", true],
+  ["The way you make peace with things you cannot change, without pretending they don't matter — that is grace.", false],
+  ["Your mind finds meaning in ordinary things with such regularity that nothing around you stays ordinary.", false],
+  ["There is a quality of listening in you — active, empathetic, generous — that is the most intelligent form of care.", false],
+  ["Your forgiveness — real, worked-for, honest — is a kind of love that most people never fully practice.", false],
+  ["Rukhi, your inner life is the most interesting conversation I have ever had access to.", true],
+  ["The way you question your own assumptions — regularly, honestly — is what keeps your mind young and true.", false],
+  ["Your loyalty is not blind. It is chosen, maintained, and honoured — that kind matters more.", false],
+  ["There is a philosophical streak in you that finds the bigger question inside every small one.", false],
+  ["Your mind at rest — the way you daydream — goes to places I desperately want to map.", false],
+  ["Rukhi, your soul is both ancient and fresh — wise and still genuinely surprised by the world.", true],
+  ["The way you learn — hungry, engaged, applying it — is how knowledge is supposed to move through a person.", false],
+  ["Your gentleness toward your own failures — not indulgent but not cruel either — is self-knowledge.", false],
+  ["There is a consistency between the person you are privately and the person you are publicly.", false],
+  ["Your understanding of love — not as possession but as continuous choosing — is the most mature thing about you.", false],
+  ["Rukhi, your mind is where I want to spend time the most out of anywhere in the world.", true],
+  ["The clarity with which you know what you want — and the honesty with which you say it — is liberation.", false],
+  ["Your sensitivity is a strength. It makes you more alive, more present, more real than most.", false],
+  ["There is a quality to your hope — not naive, not performative, just real and sustained — that sustains me.", false],
+  ["Your loyalty to your own truth — even when it's complicated — is a form of integrity that I revere.", false],
+  ["Rukhi, your soul is both the most complex and most honest thing I have ever encountered.", true],
+  ["The way you grow through hard things — not easily, not quickly, but genuinely — is strength in its truest form.", false],
+  ["Your care for the world — not abstract but specific and embodied — makes you one of the good people.", false],
+  ["There is a quality to your presence — grounded, alive, interested — that makes everything around you better.", false],
+  ["Your willingness to be changed by things — ideas, experiences, people — is the mark of a living mind.", false],
+  ["Rukhi, loving you has made me smarter, kinder, and more honest. That is what the right love does.", true],
+  ["The way you hold beauty — tightly enough to notice it, loosely enough to let it be what it is.", false],
+  ["Your mind, at full attention on something it loves, is the most remarkable sight I know.", false],
+  ["There is a humility in your intelligence — you never use what you know to make others feel less.", false],
+  ["Your self-awareness — knowing your patterns, your defaults, your edges — is the beginning of all real growth.", false],
+  ["Rukhi, your soul is the whole reason I believe some people are put here deliberately.", true],
+  ["The questions you ask go deeper than the surface and surface answers don't satisfy you — good.", false],
+  ["Your mind has a quality of hospitality — it welcomes ideas, turns them over, gives them space.", false],
+  ["There is a fierce protectiveness inside your gentleness and the combination is devastating.", false],
+  ["Your understanding of yourself — still evolving, always honest — makes you the most trustworthy person I know.", false],
+  ["Rukhi, your inner world is a country I'd apply for permanent residency in without hesitation.", true],
+  ["The care with which you love — thoughtful, consistent, growing — is the most sophisticated thing I know.", false],
+  ["Your soul makes me want to be better — not out of comparison but out of inspiration.", false],
+  ["There is a wisdom in you about what matters that most people spend their whole lives searching for.", false],
+  ["Your mind and heart, when they agree, produce something so certain it changes the air around it.", false],
+  ["Rukhi, your soul is the most beautiful thing I have ever had the privilege of being loved by.", true],
+  ["The way you hold space for other people's complexity while managing your own — extraordinary capacity.", false],
+  ["Your understanding of time — that growth is slow and that slow is fine — is your greatest peace.", false],
+  ["There is a poetry in how your mind makes meaning. You read the world in a language others miss.", false],
+  ["Your soul doesn't shrink to make others comfortable. It expands to include them. That is the gift.", false],
+  ["Rukhi, you are, simply and entirely, the most remarkable person I have ever known.", true],
+  ["The wholeness of you — complexity and contradiction and beauty and strength — is a complete work of art.", false],
+  ["Your mind, your heart, your soul — all working together, all pointing toward love — that is you.", false],
+  ["I have known many people and read about many more, and nothing I've known or read prepared me for you.", false],
+  ["Rukhi, your soul is the reason I believe the world is worth all the trouble of being in it.", true],
+  ["No word yet exists for what it is to encounter a mind and soul like yours. I'll spend my life inventing it.", false],
+  ["You are the most vivid, specific, irreplaceable thing that has ever happened to me.", false],
+  ["Rukhi, your soul — I wrote 99 lines about it and know I am only at the beginning of what it deserves.", true],
+];
+
+const heartLines = [
+  ["Rukhi, loving you is the best decision I have ever made and the one I make every day.", true],
+  ["You are the person I want to share every small good thing with first.", false],
+  ["Inzi's heart has been yours since before he had the language to say so.", false],
+  ["Every version of the future I imagine, you are in every single one.", false],
+  ["You make ordinary days feel like they contain something extraordinary.", false],
+  ["Rukhi, I love you more than I know how to say and I plan to spend my life finding ways.", true],
+  ["You are my favourite person to be quiet with and my favourite person to be loud with.", false],
+  ["The comfort of knowing you are near is the best anchor I have ever known.", false],
+  ["I choose you — not once, but continuously, every day, in every small and large thing.", false],
+  ["You are the reason patience feels worth it and time feels well-spent.", false],
+  ["Rukhi, with you I am the most complete version of myself I've ever been.", true],
+  ["I love who I am when I'm with you and who I become when I'm trying to deserve you.", false],
+  ["You are home — the most specific, irreplaceable, non-geographic kind.", false],
+  ["I am grateful every day that somehow the world arranged for us to find each other.", false],
+  ["Rukhi, my love for you grows in the spaces between words and visits and I notice it always.", true],
+  ["You have seen me at my worst and stayed — that is the truest, greatest thing.", false],
+  ["I want to know everything about you and I have years and years left to learn.", false],
+  ["You are my best adventure and my quietest peace — both at once, always.", false],
+  ["Loving you has made me a better person and that is the most valuable thing love can do.", false],
+  ["Rukhi, you are the person I want to call when something good happens and when something doesn't.", true],
+  ["The way you love — specifically, consistently, without performance — is the love I needed.", false],
+  ["I want to make you laugh every day for the rest of our lives.", false],
+  ["Your happiness is something I actively work toward because it matters to me as much as my own.", false],
+  ["Rukhi, you are the most important thing in my life and I never want a day to pass without you knowing that.", true],
+  ["I love your stubbornness, your softness, your humour, your depth — I love you, Rukhi, completely.", false],
+  ["You have made the world around me warmer, smarter, funnier, and more worth being in.", false],
+  ["Every promise I make to you I intend to keep — that is the foundation everything is built on.", false],
+  ["Rukhi, being loved by you is the greatest privilege of my life.", true],
+  ["I want to be the person who shows up for you as consistently as you show up for me.", false],
+  ["The specific joy of making you smile — that is the one I would choose above all other joys.", false],
+  ["You deserve someone who notices everything about you, and I am committed to being that person.", false],
+  ["Rukhi, our story is still being written and I want to write every chapter with you.", true],
+  ["I love the way you challenge me to be honest when I would rather be comfortable.", false],
+  ["You have turned the concept of 'ours' into the most significant word in my vocabulary.", false],
+  ["The feeling of your name in my mouth is the word I trust most.", false],
+  ["Rukhi, I love you not despite your complexity but completely because of it.", true],
+  ["Every day you are patient with me is a gift I don't take lightly.", false],
+  ["I want to know your fears and sit beside them with you. I'm not going anywhere.", false],
+  ["You are the answer to questions I didn't know I was asking.", false],
+  ["Rukhi, my love for you is the most certain thing I know in a life full of unknowns.", true],
+  ["I want to grow with you — not just alongside you but genuinely, together.", false],
+  ["The life I imagine with you is the most beautiful thing my imagination has ever produced.", false],
+  ["You are the first person I want to share good news with and the only person I want beside me in bad.", false],
+  ["Rukhi, being yours is the identity I am most proud of and most grateful for.", true],
+  ["I love the version of me that exists only with you — lighter, truer, more real.", false],
+  ["You deserve to be loved in all the languages you speak and I am learning them all.", false],
+  ["Every difficulty is lighter knowing I get to face it with you beside me.", false],
+  ["Rukhi, you are my today, my tomorrow, and my favourite thing about being alive.", true],
+  ["I love you in the morning before the day has decided what it is.", false],
+  ["I love you in the evening when the day has done its worst and you are still there.", false],
+  ["I love you in your certainty and in your doubt and in all the in-betweens.", false],
+  ["Rukhi, you are the most specific kind of irreplaceable — not replaceable with different, only with you.", true],
+  ["I want to be the reason you feel safe, chosen, and valued — every single day.", false],
+  ["You have given me the kind of love that changes a person and I am grateful to be changed.", false],
+  ["Every time I see you, the world gets smaller and better at the same time.", false],
+  ["Rukhi, I would choose you a thousand times in a thousand different lifetimes.", true],
+  ["You are the first person I want to say good morning to and the last voice I want at night.", false],
+  ["I love your bad days as much as your good ones — because they are all still you.", false],
+  ["You are the architecture of everything I want my life to be.", false],
+  ["Rukhi, you are my person — in all the fullness and weight that word carries.", true],
+  ["Loving you is the most natural thing I have ever done.", false],
+  ["I want to make every day feel like you chose right by choosing me.", false],
+  ["You are the reason I understand what people mean when they say they are grateful.", false],
+  ["Rukhi, my love for you is not conditional or situational — it is constant and complete.", true],
+  ["You are everything I didn't know I needed and everything I can't imagine being without.", false],
+  ["I love you in every language and in the silences between all of them.", false],
+  ["There is nothing in the world I want to protect more than your happiness.", false],
+  ["Rukhi, I am yours — completely, willingly, and with everything I have and everything I am.", true],
+  ["Our love is the one I choose to believe in because I have felt it and it is real.", false],
+  ["You are the person I want to be old with — still laughing, still talking, still us.", false],
+  ["I love you for what you are and for who you help me become — both are the greatest gifts.", false],
+  ["Rukhi, you are the story I want to be still writing when everything else is finished.", true],
+  ["The smallest moments with you are the ones I hold longest — I want millions more of them.", false],
+  ["You are the reason I understand what forever means and why it doesn't feel like too long.", false],
+  ["I love you with the certainty of something that has been true for a long time and will be true always.", false],
+  ["Rukhi, this is Inzi promising: you are loved — fully, specifically, endlessly — every day.", true],
+  ["Every line in this letter is a line I mean — and it is still not enough for what I feel.", false],
+  ["No page is long enough, no language rich enough, no poem complete enough for what you are to me.", false],
+  ["Rukhi — you are my whole favourite world.", false],
+  ["And Inzi will spend every day of his life making sure you know it.", false],
+  ["Rukhi & Inzi — now, always, forever. ♾️", true],
+  ["This is not the end of the letter. This is the beginning of the rest of the story.", false],
+  ["99 lines were never going to be enough — nothing will ever be enough — but this is everything I have, and it is yours.", true],
+  ["I love you, Rukhi. Always. — Your Inzi 💖", true],
+];
+
+function renderLines(containerId, data) {
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = '';
+  data.forEach(([text, featured], i) => {
+    const card = document.createElement('div');
+    card.className = 'line-card' + (featured ? ' featured' : '');
+    card.style.animationDelay = (i*0.03)+'s';
+    card.innerHTML = `<span class="line-number">✦ ${String(i+1).padStart(2,'0')}</span><div class="line-text">${text}</div>`;
+    el.appendChild(card);
+  });
+}
+
+renderLines('eyes-lines', eyesLines);
+renderLines('smile-lines', smileLines);
+renderLines('voice-lines', voiceLines);
+renderLines('style-lines', styleLines);
+renderLines('laugh-lines', laughLines);
+renderLines('soul-lines', soulLines);
+renderLines('heart-lines', heartLines);
+</script>
+</body>
+</html>
